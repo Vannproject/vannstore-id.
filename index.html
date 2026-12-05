@@ -856,9 +856,21 @@
 
     /* orb cahaya di belakang kartu */
     .lg-orb { position: absolute; border-radius: 50%; filter: blur(48px); pointer-events: none; z-index: 0; opacity: .75; }
-    .lg-orb-1 { width: 220px; height: 220px; top: -60px; left: -90px; background: #3b82f6; animation: lgFloat 9s ease-in-out infinite; }
-    .lg-orb-2 { width: 200px; height: 200px; bottom: 20px; right: -90px; background: #8b5cf6; animation: lgFloat 11s ease-in-out infinite reverse; }
-    .lg-orb-3 { width: 140px; height: 140px; top: 46%; left: -60px; background: #06b6d4; opacity: .4; animation: lgFloat 13s ease-in-out infinite; }
+    /* orb dikurung di layar penuh & dipotong, supaya tidak bikin halaman melebar (penyebab tombol musik/notif hilang di HP) */
+    html { overflow-x: hidden; }
+    .lg-orbs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .lg-orb-1 { width: 220px; height: 220px; top: 6%; left: -70px; background: #3b82f6; animation: lgFloat 9s ease-in-out infinite; }
+    .lg-orb-2 { width: 200px; height: 200px; bottom: 8%; right: -70px; background: #8b5cf6; animation: lgFloat 11s ease-in-out infinite reverse; }
+    .lg-orb-3 { width: 140px; height: 140px; top: 46%; left: -40px; background: #06b6d4; opacity: .4; animation: lgFloat 13s ease-in-out infinite; }
+
+    /* --- SYARAT & KETENTUAN --- */
+    .tnc-intro { font-size: 12px; color: var(--text-muted); text-align: left; line-height: 1.55; margin: 6px 0 12px; }
+    .tnc-item { text-align: left; background: var(--product-bg); border: 1px solid var(--product-border); border-radius: 16px; padding: 13px 14px; margin-bottom: 10px; }
+    .tnc-item h4 { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-bottom: 7px; }
+    .tnc-num { width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; background: linear-gradient(135deg, #3b82f6, #6366f1); }
+    .tnc-item ul { padding-left: 18px; }
+    .tnc-item li { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 4px; }
+    .tnc-foot { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 12px; line-height: 1.5; }
     @keyframes lgFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(18px,-22px) scale(1.12); } }
 
     #login-section .login-card {
@@ -1085,15 +1097,18 @@
     <a href="#" id="m-chat" onclick="switchPage('chat-page', 'm-chat')"><i class="fa-solid fa-comments"></i> Chat Global</a>
     <a href="#" id="m-cs" onclick="switchPage('cs-page', 'm-cs')"><i class="fa-solid fa-robot"></i> AI Support</a>
     <a href="#" id="m-ticket" onclick="switchPage('ticket-page', 'm-ticket')"><i class="fa-solid fa-ticket"></i> Tiket Dukungan <span class="menu-badge" id="ticket-count-badge" style="display:none">0</span></a>
+    <a href="#" id="m-terms" onclick="switchPage('terms-page', 'm-terms')"><i class="fa-solid fa-file-contract"></i> Syarat &amp; Ketentuan</a>
     <a href="#" id="m-admin" style="display:none;" onclick="switchPage('admin-page', 'm-admin')"><i class="fa-solid fa-user-shield"></i> Kelola Saldo</a>
     <a href="#" id="menu-logout" style="color: #f87171; margin-top: 40px;"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
 </div>
 
 <div class="container">
     <div id="login-section">
-        <div class="lg-orb lg-orb-1"></div>
-        <div class="lg-orb lg-orb-2"></div>
-        <div class="lg-orb lg-orb-3"></div>
+        <div class="lg-orbs" aria-hidden="true">
+            <div class="lg-orb lg-orb-1"></div>
+            <div class="lg-orb lg-orb-2"></div>
+            <div class="lg-orb lg-orb-3"></div>
+        </div>
 
         <div class="login-card">
             <div class="lg-logo"><i class="fa-solid fa-bag-shopping"></i></div>
@@ -1226,6 +1241,85 @@
                     </div>
                 </div>
                 <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:8px;">Untuk masalah saldo/transaksi, buat <strong style="color:#3b82f6; cursor:pointer;" onclick="switchPage('ticket-page','m-ticket')">Tiket Dukungan</strong> agar admin bisa cek manual.</p>
+            </div>
+
+            <div id="terms-page" class="page-content">
+                <h3 style="font-weight:700; font-size:17px;"><i class="fa-solid fa-file-contract" style="color:#3b82f6; margin-right:8px;"></i> Syarat &amp; Ketentuan</h3>
+                <p class="tnc-intro">Dengan login dan menggunakan VannStore, kamu dianggap telah membaca dan menyetujui seluruh ketentuan berikut.</p>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">1</span> Akun &amp; Login</h4>
+                    <ul>
+                        <li>Login menggunakan akun Google. Kamu bertanggung jawab penuh atas keamanan akunmu.</li>
+                        <li>Satu orang cukup satu akun. Dilarang membuat akun palsu atau berganti-ganti akun untuk menyalahgunakan layanan.</li>
+                        <li>Jangan membagikan User ID atau akses akunmu kepada orang lain.</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">2</span> Top Up Saldo</h4>
+                    <ul>
+                        <li>Top up dilakukan via QRIS, minimal Rp 1.000.</li>
+                        <li>Bayar dengan nominal yang pas sesuai total tagihan (termasuk 3 angka terakhir) sebelum waktu habis agar saldo masuk otomatis.</li>
+                        <li>Tagihan yang kedaluwarsa tidak dapat dibayar. Buat tagihan baru.</li>
+                        <li>Saldo hanya dipakai untuk pembelian di VannStore dan tidak dapat ditarik tunai.</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">3</span> Pembelian Nomor OTP</h4>
+                    <ul>
+                        <li>Harga dan stok mengikuti katalog saat pesanan dibuat dan dapat berubah sewaktu-waktu.</li>
+                        <li>Saldo dipotong saat pesanan dibuat. Nomor berlaku sekitar 15 menit untuk menunggu kode OTP.</li>
+                        <li>Jika kode OTP tidak masuk, pesanan dibatalkan, atau waktu habis, saldo dikembalikan otomatis.</li>
+                        <li>Pembatalan manual baru bisa dilakukan setelah jeda sekitar 2 menit sejak pesanan dibuat.</li>
+                        <li>Pesanan yang sudah berhasil menerima kode OTP tidak dapat dibatalkan atau dikembalikan.</li>
+                        <li>Kamu bertanggung jawab atas penggunaan nomor dan kode OTP. VannStore tidak menjamin akun di aplikasi tujuan tidak terkena blokir atau pembatasan dari pihak aplikasi tersebut.</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">4</span> Larangan Penggunaan</h4>
+                    <ul>
+                        <li>Dilarang memakai layanan untuk penipuan, kejahatan, pelanggaran hukum, atau merugikan pihak lain.</li>
+                        <li>Dilarang mengeksploitasi bug, memanipulasi saldo, atau mengganggu sistem VannStore.</li>
+                        <li>Akun yang melanggar dapat dibatasi atau diblokir tanpa pemberitahuan terlebih dahulu.</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">5</span> Chat Global</h4>
+                    <ul>
+                        <li>Jaga sopan santun. Dilarang spam, SARA, ujaran kebencian, konten dewasa, atau promosi tanpa izin admin.</li>
+                        <li>Admin berhak menghapus pesan dan membatasi pengguna yang melanggar.</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">6</span> Bantuan &amp; Komplain</h4>
+                    <ul>
+                        <li>Untuk kendala saldo, transaksi, atau OTP, buat Tiket Dukungan dengan menyertakan nominal, jam transaksi, dan kronologi singkat.</li>
+                        <li>Admin akan membalas tiket di halaman Tiket Dukungan. Mohon bersabar dan tidak membuat tiket ganda untuk masalah yang sama.</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">7</span> Privasi Data</h4>
+                    <ul>
+                        <li>VannStore menyimpan nama, email, foto profil Google, saldo, dan riwayat transaksimu untuk menjalankan layanan.</li>
+                        <li>Datamu tidak dijual kepada pihak ketiga.</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-item">
+                    <h4><span class="tnc-num">8</span> Perubahan Ketentuan</h4>
+                    <ul>
+                        <li>VannStore dapat mengubah syarat, harga, dan layanan sewaktu-waktu. Perubahan berlaku sejak ditampilkan di halaman ini.</li>
+                        <li>Dengan tetap menggunakan layanan, kamu dianggap menyetujui perubahan tersebut.</li>
+                    </ul>
+                </div>
+
+                <p class="tnc-foot">Ada pertanyaan? Hubungi admin lewat <strong style="color:#3b82f6; cursor:pointer;" onclick="switchPage('ticket-page','m-ticket')">Tiket Dukungan</strong>.<br>© VannStore · Premium Digital Store</p>
             </div>
 
             <div id="admin-page" class="page-content">
