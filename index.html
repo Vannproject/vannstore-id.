@@ -850,6 +850,99 @@
     .ticket-item span.ticket-date { font-size: 11px; color: var(--text-muted); }
 
     [data-theme="light"] .ticket-form option { background: #f1f5f9; color: #1e293b; }
+
+    /* ===== TAMPILAN LOGIN BARU (hanya #login-section) ===== */
+    #login-section { position: relative; margin-top: 3vh; }
+
+    /* orb cahaya di belakang kartu */
+    .lg-orb { position: absolute; border-radius: 50%; filter: blur(48px); pointer-events: none; z-index: 0; opacity: .75; }
+    .lg-orb-1 { width: 220px; height: 220px; top: -60px; left: -90px; background: #3b82f6; animation: lgFloat 9s ease-in-out infinite; }
+    .lg-orb-2 { width: 200px; height: 200px; bottom: 20px; right: -90px; background: #8b5cf6; animation: lgFloat 11s ease-in-out infinite reverse; }
+    .lg-orb-3 { width: 140px; height: 140px; top: 46%; left: -60px; background: #06b6d4; opacity: .4; animation: lgFloat 13s ease-in-out infinite; }
+    @keyframes lgFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(18px,-22px) scale(1.12); } }
+
+    #login-section .login-card {
+        z-index: 2; padding: 34px 22px 24px; border-radius: 34px; text-align: center;
+        background: linear-gradient(160deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 40px 80px -24px rgba(0,0,0,0.7), 0 0 0 1px rgba(99,102,241,0.08), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    #login-section .login-card::before { width: 260px; height: 260px; top: -130px; left: -80px; background: radial-gradient(circle, rgba(59,130,246,0.4), transparent 70%); }
+    #login-section .login-card::after  { width: 240px; height: 240px; bottom: -120px; right: -80px; background: radial-gradient(circle, rgba(139,92,246,0.38), transparent 70%); }
+
+    /* logo */
+    .lg-logo { position: relative; width: 78px; height: 78px; margin: 0 auto 16px; border-radius: 26px; display: flex; align-items: center; justify-content: center;
+        font-size: 32px; color: #fff; background: linear-gradient(135deg, #3b82f6, #6366f1 55%, #a855f7);
+        box-shadow: 0 18px 34px -10px rgba(99,102,241,0.8), inset 0 2px 0 rgba(255,255,255,0.3); animation: lgBob 4s ease-in-out infinite; }
+    .lg-logo::after { content: ''; position: absolute; inset: -7px; border-radius: 31px; border: 1px solid rgba(147,197,253,0.35); animation: lgPing 2.6s ease-out infinite; }
+    @keyframes lgBob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+    @keyframes lgPing { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.3); opacity: 0; } }
+
+    #login-section .login-eyebrow { margin-bottom: 14px; font-size: 10px; padding: 6px 14px; }
+    #login-section .login-eyebrow i { color: #fbbf24; }
+
+    #login-section h1 { font-size: 46px; line-height: 1.05; margin-bottom: 10px;
+        background: linear-gradient(90deg, #ffffff, #93c5fd, #c4b5fd, #ffffff); background-size: 220% auto;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shineText 6s linear infinite; }
+    #login-section .lg-tagline { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0 4px 20px; padding: 0; }
+    #login-section .lg-tagline b { color: #93c5fd; font-weight: 700; }
+
+    /* deretan ikon aplikasi */
+    .lg-brands { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; }
+    .lg-brand { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff;
+        box-shadow: 0 10px 18px -8px rgba(0,0,0,0.6); animation: lgHop 3.2s ease-in-out infinite; }
+    .lg-brand:nth-child(1) { background: linear-gradient(135deg,#25D366,#128C7E); animation-delay: 0s; }
+    .lg-brand:nth-child(2) { background: linear-gradient(135deg,#2AABEE,#229ED9); animation-delay: .25s; }
+    .lg-brand:nth-child(3) { background: linear-gradient(135deg,#f09433,#bc1888); animation-delay: .5s; }
+    .lg-brand:nth-child(4) { background: linear-gradient(135deg,#25F4EE,#fe2c55); animation-delay: .75s; }
+    .lg-brand:nth-child(5) { background: linear-gradient(135deg,#5865F2,#4752c4); animation-delay: 1s; }
+    @keyframes lgHop { 0%,70%,100% { transform: translateY(0); } 85% { transform: translateY(-8px); } }
+
+    /* tombol login */
+    #btn-login { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 0; padding: 15px 20px;
+        background: #ffffff; color: #1e293b; font-size: 15px; font-weight: 800; border-radius: 18px;
+        box-shadow: 0 14px 28px -10px rgba(255,255,255,0.35), 0 0 0 4px rgba(255,255,255,0.06); }
+    #btn-login:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -10px rgba(255,255,255,0.5), 0 0 0 5px rgba(255,255,255,0.09); }
+    #btn-login:active { transform: scale(.97); }
+    #btn-login i { margin: 0 !important; font-size: 19px; background: conic-gradient(from -45deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    #btn-login::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(99,102,241,0.22), transparent);
+        transform: skewX(-20deg); animation: lgSweep 3.4s ease-in-out infinite; }
+    @keyframes lgSweep { 0% { left: -60%; } 55%,100% { left: 130%; } }
+
+    #login-section .login-note { margin-top: 14px; font-size: 11.5px; color: var(--text-muted); }
+    #login-section .login-note i { color: #10b981; margin-right: 5px; }
+
+    /* chip fitur -> 3 kartu */
+    #login-section .login-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+    #login-section .login-feature-chip { flex-direction: column; justify-content: center; gap: 7px; padding: 12px 4px 10px; border-radius: 16px; text-align: center; line-height: 1.25; font-size: 10.5px;
+        background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09); transition: transform .2s, border-color .2s; }
+    #login-section .login-feature-chip:hover { transform: translateY(-3px); border-color: rgba(99,102,241,0.5); }
+    #login-section .login-feature-chip i { width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff;
+        background: linear-gradient(135deg, #3b82f6, #6366f1); }
+    #login-section .login-feature-chip:nth-child(2) i { background: linear-gradient(135deg, #10b981, #059669); }
+    #login-section .login-feature-chip:nth-child(3) i { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+
+    .lg-footer { position: relative; z-index: 2; margin-top: 18px; font-size: 11px; color: var(--text-muted); letter-spacing: .4px; }
+    .lg-footer b { color: var(--text-secondary); }
+
+    /* mode terang */
+    [data-theme="light"] #login-section .login-card { background: linear-gradient(160deg, rgba(255,255,255,0.8), rgba(255,255,255,0.45)); border-color: rgba(99,102,241,0.2);
+        box-shadow: 0 30px 60px -24px rgba(79,70,229,0.35), inset 0 1px 0 rgba(255,255,255,0.9); }
+    [data-theme="light"] #login-section h1 { background: linear-gradient(90deg, #1e3a8a, #4f46e5, #7c3aed, #1e3a8a); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    [data-theme="light"] #login-section .lg-tagline b { color: #4f46e5; }
+    [data-theme="light"] #login-section .login-eyebrow { color: #4f46e5; background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); }
+    [data-theme="light"] #login-section .login-feature-chip { color: #334155; background: rgba(255,255,255,0.7); border-color: rgba(99,102,241,0.15); }
+    [data-theme="light"] #btn-login { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 14px 28px -10px rgba(79,70,229,0.6); }
+    [data-theme="light"] #btn-login i { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+
+    @media (max-width: 360px) {
+        #login-section h1 { font-size: 38px; }
+        .lg-brand { width: 38px; height: 38px; font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .lg-orb, .lg-logo, .lg-logo::after, .lg-brand, #btn-login::after, #login-section h1 { animation: none !important; }
+    }
 </style>
 <script>try{var _t=localStorage.getItem('vannstore_theme');if(_t)document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 </head>
@@ -998,18 +1091,34 @@
 
 <div class="container">
     <div id="login-section">
+        <div class="lg-orb lg-orb-1"></div>
+        <div class="lg-orb lg-orb-2"></div>
+        <div class="lg-orb lg-orb-3"></div>
+
         <div class="login-card">
-            <span class="login-eyebrow"><i class="fa-solid fa-sparkles"></i> Premium Digital Store</span>
+            <div class="lg-logo"><i class="fa-solid fa-bag-shopping"></i></div>
+            <span class="login-eyebrow"><i class="fa-solid fa-star"></i> Premium Digital Store</span>
             <h1>VannStore</h1>
-            <p>Nokos, top up game, dan kebutuhan digital lainnya — cepat, aman, dan terpercaya.</p>
-            <button class="btn" id="btn-login"><i class="fa-brands fa-google" style="margin-right:8px;"></i> Login dengan Google</button>
-            <p class="login-note">Masuk aman menggunakan akun Google kamu</p>
+            <p class="lg-tagline">Nokos, top up game, dan kebutuhan digital lainnya — <b>cepat</b>, <b>aman</b>, dan terpercaya.</p>
+
+            <div class="lg-brands" aria-hidden="true">
+                <span class="lg-brand"><i class="fa-brands fa-whatsapp"></i></span>
+                <span class="lg-brand"><i class="fa-brands fa-telegram"></i></span>
+                <span class="lg-brand"><i class="fa-brands fa-instagram"></i></span>
+                <span class="lg-brand"><i class="fa-brands fa-tiktok"></i></span>
+                <span class="lg-brand"><i class="fa-brands fa-discord"></i></span>
+            </div>
+
+            <button class="btn" id="btn-login"><i class="fa-brands fa-google"></i> Masuk dengan Google</button>
+            <p class="login-note"><i class="fa-solid fa-lock"></i> Masuk aman menggunakan akun Google kamu</p>
+
             <div class="login-features">
                 <div class="login-feature-chip"><i class="fa-solid fa-bolt"></i> Proses Instan</div>
                 <div class="login-feature-chip"><i class="fa-solid fa-shield-halved"></i> Transaksi Aman</div>
                 <div class="login-feature-chip"><i class="fa-solid fa-headset"></i> CS Responsif</div>
             </div>
         </div>
+        <div class="lg-footer">© VannStore · <b>Premium Digital Store</b></div>
     </div>
 
     <div id="main-dashboard" style="display: none; width: 100%;">
