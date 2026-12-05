@@ -871,6 +871,27 @@
     .tnc-item ul { padding-left: 18px; }
     .tnc-item li { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 4px; }
     .tnc-foot { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 12px; line-height: 1.5; }
+
+    /* --- EVENT SPIN --- */
+    .spin-tickets { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 14px; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fbbf24;
+        background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); }
+    .spin-tickets b { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+    .spin-stage { position: relative; width: 250px; height: 250px; margin: 6px auto 18px; }
+    .spin-wheel { position: absolute; inset: 0; border-radius: 50%; border: 6px solid rgba(255,255,255,0.9); box-shadow: 0 18px 40px -12px rgba(99,102,241,0.7), inset 0 0 0 2px rgba(0,0,0,0.15);
+        transition: transform 4.6s cubic-bezier(.15,.75,.15,1); background: var(--input-bg); }
+    .spin-lbl { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+    .spin-lbl span { position: absolute; left: 0; top: -92px; transform: translate(-50%,-50%); white-space: nowrap; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+    .spin-hub { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px;
+        background: linear-gradient(135deg, #3b82f6, #6366f1); border: 4px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+    .spin-pointer { position: absolute; left: 50%; top: -10px; margin-left: -13px; width: 0; height: 0; z-index: 4; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 24px solid #ef4444; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.45)); }
+    .spin-result { min-height: 24px; margin-top: 12px; font-size: 14px; font-weight: 800; color: #10b981; }
+    .spin-odds-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--history-border); font-size: 12.5px; }
+    .spin-odds-row:last-child { border-bottom: none; }
+    .spin-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+    .spin-odds-row b { flex: 1; color: var(--text-primary); }
+    .spin-odds-row span { color: var(--text-secondary); font-weight: 700; }
+    .topup-bonus { display: flex; align-items: center; gap: 8px; text-align: left; margin-bottom: 12px; padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 1.4;
+        color: #fbbf24; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.28); }
     @keyframes lgFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(18px,-22px) scale(1.12); } }
 
     #login-section .login-card {
@@ -1043,6 +1064,7 @@
         <p style="font-size:12px; color:#94a3b8; margin-top:5px; margin-bottom:15px;">Pilih atau isi nominal deposit kamu</p>
         
         <div id="topup-input-container">
+            <div class="topup-bonus"><i class="fa-solid fa-ticket"></i><span id="topup-bonus-text">Top up dapat bonus tiket spin 🎟️</span></div>
             <input type="number" class="spam-input" id="topup-amount-input" placeholder="Masukkan Nominal (Min Rp1.000)" style="margin-top:0;">
             <div class="spam-options">
                 <button class="spam-opt-btn" onclick="selectTopupAmount(1000, this)">1K</button>
@@ -1097,6 +1119,7 @@
     <a href="#" id="m-chat" onclick="switchPage('chat-page', 'm-chat')"><i class="fa-solid fa-comments"></i> Chat Global</a>
     <a href="#" id="m-cs" onclick="switchPage('cs-page', 'm-cs')"><i class="fa-solid fa-robot"></i> AI Support</a>
     <a href="#" id="m-ticket" onclick="switchPage('ticket-page', 'm-ticket')"><i class="fa-solid fa-ticket"></i> Tiket Dukungan <span class="menu-badge" id="ticket-count-badge" style="display:none">0</span></a>
+    <a href="#" id="m-spin" onclick="switchPage('spin-page', 'm-spin')"><i class="fa-solid fa-gift"></i> Event Spin <span class="menu-badge" id="spin-ticket-badge" style="display:none">0</span></a>
     <a href="#" id="m-terms" onclick="switchPage('terms-page', 'm-terms')"><i class="fa-solid fa-file-contract"></i> Syarat &amp; Ketentuan</a>
     <a href="#" id="m-admin" style="display:none;" onclick="switchPage('admin-page', 'm-admin')"><i class="fa-solid fa-user-shield"></i> Kelola Saldo</a>
     <a href="#" id="menu-logout" style="color: #f87171; margin-top: 40px;"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
@@ -1241,6 +1264,31 @@
                     </div>
                 </div>
                 <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:8px;">Untuk masalah saldo/transaksi, buat <strong style="color:#3b82f6; cursor:pointer;" onclick="switchPage('ticket-page','m-ticket')">Tiket Dukungan</strong> agar admin bisa cek manual.</p>
+            </div>
+
+            <div id="spin-page" class="page-content">
+                <h3 style="font-weight:700; font-size:17px;"><i class="fa-solid fa-gift" style="color:#ec4899; margin-right:8px;"></i> Event Spin</h3>
+                <p class="tnc-intro" style="text-align:center;" id="spin-intro">Top up saldo untuk dapat tiket, lalu putar roda dan menangkan saldo.</p>
+                <div class="spin-tickets"><i class="fa-solid fa-ticket"></i> Tiket kamu <b id="spin-ticket-count">0</b></div>
+
+                <div class="spin-stage">
+                    <div class="spin-pointer"></div>
+                    <div class="spin-wheel" id="spin-wheel"></div>
+                    <div class="spin-hub"><i class="fa-solid fa-star"></i></div>
+                </div>
+
+                <button class="btn" id="btn-spin" style="margin-top:0; background:linear-gradient(135deg,#ec4899,#8b5cf6); box-shadow:0 8px 20px -8px rgba(236,72,153,0.7);">Putar (1 tiket)</button>
+                <div class="spin-result" id="spin-result"></div>
+                <button class="hd-btn" onclick="openTopupModal()" style="margin-top:6px;"><i class="fa-solid fa-plus"></i> Top Up untuk dapat tiket</button>
+
+                <div class="tnc-item" style="margin-top:14px;">
+                    <h4><span class="tnc-num"><i class="fa-solid fa-percent" style="font-size:11px;"></i></span> Hadiah &amp; Peluang</h4>
+                    <div id="spin-odds"><div class="history-empty">Memuat data hadiah...</div></div>
+                    <ul style="margin-top:8px;">
+                        <li>Hasil putaran diundi di server dan sesuai peluang di atas.</li>
+                        <li>Hadiah langsung masuk ke saldo. Tiket yang sudah dipakai tidak dapat dikembalikan.</li>
+                    </ul>
+                </div>
             </div>
 
             <div id="terms-page" class="page-content">
@@ -1491,6 +1539,7 @@ document.getElementById("menu-logout").addEventListener("click", handleLogout);
 
 function handleLogoutDOM() {
     stopHistory();
+    stopSpinSync();
     if(unsubscribeChat) { unsubscribeChat(); unsubscribeChat = null; }
     if(unsubscribeUser) { unsubscribeUser(); unsubscribeUser = null; }
     if(typeof unsubscribeTicket === "function") { unsubscribeTicket(); unsubscribeTicket = null; }
@@ -1537,6 +1586,7 @@ async function setupDashboard(user) {
     }
 
     listenToUserData(user.uid);
+    startSpinSync();
     listenToTransactions(user.uid);
     listenGlobalChat(); 
     listenToTickets(user);
@@ -1550,6 +1600,7 @@ async function setupDashboard(user) {
 
 function listenToUserData(uid) {
     if (unsubscribeUser) unsubscribeUser();
+    spinTicketsPrev = null;
     unsubscribeUser = onSnapshot(doc(db, "users", uid), (docSnap) => {
         if (docSnap.exists()) {
             const data = docSnap.data();
@@ -1557,6 +1608,8 @@ function listenToUserData(uid) {
             document.getElementById("user-saldo-text").innerText = "Rp " + saldo.toLocaleString('id-ID');
             const shopSaldo = document.getElementById("shop-saldo-text");
             if (shopSaldo) shopSaldo.innerText = "Rp " + saldo.toLocaleString('id-ID');
+            updateSpinTickets(data.tiket || 0);
+            if (!spinCfg) loadSpinConfig().catch(() => {});
         }
     });
 }
@@ -2228,6 +2281,7 @@ function closeOtpModal() {
 window.openTopupModal = () => {
     if(!currentUser) return window.showToast("Akses Ditolak", "Silakan login terlebih dahulu!", "error");
     document.getElementById("topup-amount-input").value = "";
+    if (window.updateBonusBanner) window.updateBonusBanner();
     document.getElementById("topup-input-container").style.display = "block";
     document.getElementById("qris-display-container").style.display = "none";
     document.getElementById("topup-modal-box").style.display = "flex";
@@ -2243,6 +2297,7 @@ window.selectTopupAmount = (amount, element) => {
     document.getElementById("topup-amount-input").value = amount;
     document.querySelectorAll(".topup-modal-content .spam-opt-btn").forEach(btn => btn.classList.remove("selected"));
     element.classList.add("selected");
+    if (window.updateBonusBanner) window.updateBonusBanner();
 };
 
 function showQrisPayment(qrisCode, qrisString, totalBayar, expiredAt) {
@@ -2283,6 +2338,7 @@ function showQrisPayment(qrisCode, qrisString, totalBayar, expiredAt) {
                 const amountCredited = statusData.data.amount;
 
                 closeTopupModal();
+                syncSpinTickets(); setTimeout(syncSpinTickets, 4000);
                 window.showToast("Top Up Berhasil!", `Selamat! Saldo sebesar Rp ${amountCredited.toLocaleString('id-ID')} telah ditambahkan ke akunmu!`, "success");
             }
         } catch(err) {
@@ -2343,6 +2399,119 @@ window.copyUserID = () => {
 };
 
 window.toggleSidebar = () => { document.getElementById("sidebar-menu").classList.toggle("active"); };
+
+// ============================================================
+// EVENT SPIN
+// Tiket disimpan di users/{uid}.tiket. Pengundian hadiah dan penambahan saldo
+// dilakukan di server (/api/spin), bukan di browser, supaya tidak bisa dimanipulasi.
+// Data hadiah & peluang diambil dari server, jadi tampilan selalu sama dengan yang dipakai undian.
+// ============================================================
+const SPIN_COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#ef4444", "#06b6d4", "#f97316"];
+let spinCfg = null, spinTickets = 0, spinTicketsPrev = null, spinBusy = false, spinRot = 0;
+
+async function loadSpinConfig() {
+    const r = await fetch("/api/spin?action=config");
+    const j = await r.json();
+    if (!r.ok || !j.success || !j.data || !Array.isArray(j.data.prizes) || !j.data.prizes.length) throw new Error(j.error || "Gagal memuat data spin");
+    spinCfg = j.data;
+    window.updateBonusBanner();
+    return spinCfg;
+}
+
+// Minta server menghitung tiket dari top up yang sudah berhasil (sekali per top up, server yang mencatat).
+let spinSyncTimer = null;
+async function syncSpinTickets() {
+    if (!currentUser) return;
+    try { await authFetch("/api/spin?action=sync", { method: "POST" }); } catch (e) { /* diam saja, dicoba lagi nanti */ }
+}
+function startSpinSync() {
+    stopSpinSync();
+    syncSpinTickets();
+    spinSyncTimer = setInterval(syncSpinTickets, 60000);
+}
+function stopSpinSync() {
+    if (spinSyncTimer) { clearInterval(spinSyncTimer); spinSyncTimer = null; }
+}
+
+window.updateBonusBanner = () => {
+    const el = document.getElementById("topup-bonus-text");
+    if (!el) return;
+    if (!spinCfg) { el.innerText = "Top up dapat bonus tiket spin 🎟️"; return; }
+    const step = spinCfg.stepAmount, per = spinCfg.ticketPerStep;
+    const amt = parseInt(document.getElementById("topup-amount-input").value, 10) || 0;
+    const got = Math.min(Math.floor(amt / step) * per, spinCfg.maxTicketsPerTopup || 9999);
+    el.innerText = got > 0
+        ? `Top up ${rupiah(amt)} dapat ${got} tiket spin 🎟️`
+        : `Bonus: top up ${rupiah(step)} dapat ${per} tiket spin 🎟️ (berlaku kelipatan)`;
+};
+document.getElementById("topup-amount-input").addEventListener("input", window.updateBonusBanner);
+
+function updateSpinButton() {
+    const b = document.getElementById("btn-spin");
+    if (!b) return;
+    b.disabled = spinBusy || spinTickets < 1;
+    b.style.opacity = b.disabled ? "0.6" : "";
+    b.innerText = spinBusy ? "Memutar..." : (spinTickets < 1 ? "Tiket habis" : "Putar (1 tiket)");
+}
+
+function updateSpinTickets(n) {
+    if (spinTicketsPrev !== null && n > spinTicketsPrev) {
+        window.showToast("Bonus Tiket Spin 🎟️", `+${n - spinTicketsPrev} tiket spin masuk! Putar di menu Event Spin.`, "success");
+    }
+    spinTicketsPrev = n; spinTickets = n;
+    const c = document.getElementById("spin-ticket-count");
+    if (c) c.innerText = n.toLocaleString("id-ID");
+    const bd = document.getElementById("spin-ticket-badge");
+    if (bd) { bd.innerText = n; bd.style.display = n > 0 ? "inline-block" : "none"; }
+    updateSpinButton();
+}
+
+function renderSpin() {
+    const p = spinCfg.prizes, n = p.length, sl = 360 / n;
+    const wheel = document.getElementById("spin-wheel");
+    wheel.style.background = "conic-gradient(" + p.map((_, i) => `${SPIN_COLORS[i % SPIN_COLORS.length]} ${i * sl}deg ${(i + 1) * sl}deg`).join(",") + ")";
+    wheel.innerHTML = p.map((x, i) => `<div class="spin-lbl" style="transform:rotate(${i * sl + sl / 2}deg)"><span>${rupiah(x.amount)}</span></div>`).join("");
+    const total = p.reduce((a, x) => a + x.weight, 0);
+    document.getElementById("spin-odds").innerHTML = p.map((x, i) =>
+        `<div class="spin-odds-row"><span class="spin-dot" style="background:${SPIN_COLORS[i % SPIN_COLORS.length]}"></span><b>${rupiah(x.amount)}</b><span>${Number((x.weight / total * 100).toFixed(1))}%</span></div>`).join("");
+    document.getElementById("spin-intro").innerText = `Top up ${rupiah(spinCfg.stepAmount)} dapat ${spinCfg.ticketPerStep} tiket. Putar roda dan menangkan saldo ${rupiah(Math.min(...p.map(x => x.amount)))} - ${rupiah(Math.max(...p.map(x => x.amount)))}.`;
+}
+
+async function openSpinPage() {
+    updateSpinButton();
+    syncSpinTickets();
+    try {
+        if (!spinCfg) await loadSpinConfig();
+        renderSpin();
+    } catch (e) {
+        document.getElementById("spin-odds").innerHTML = `<div class="history-empty" style="color:#ef4444;">⚠️ ${escHtml(e.message)}</div>`;
+    }
+}
+
+async function doSpin() {
+    if (!currentUser || spinBusy) return;
+    if (!spinCfg) return window.showToast("Belum Siap", "Data spin belum termuat. Buka ulang menu ini.", "error");
+    if (spinTickets < 1) return window.showToast("Tiket Habis", "Top up dulu untuk mendapatkan tiket spin.", "error");
+    spinBusy = true; updateSpinButton();
+    document.getElementById("spin-result").innerText = "";
+    try {
+        const r = await authFetch("/api/spin?action=spin", { method: "POST" });
+        const j = await r.json();
+        if (!r.ok || !j.success) throw new Error(j.error || "Gagal memutar");
+        const sl = 360 / spinCfg.prizes.length;
+        const center = j.data.index * sl + sl / 2 + (Math.random() - 0.5) * sl * 0.6;
+        spinRot = Math.ceil(spinRot / 360) * 360 + 360 * 6 + (360 - center);
+        document.getElementById("spin-wheel").style.transform = `rotate(${spinRot}deg)`;
+        await new Promise(res => setTimeout(res, 4800));
+        document.getElementById("spin-result").innerText = `🎉 Kamu dapat ${rupiah(j.data.amount)}!`;
+        window.showToast("Selamat! 🎉", `Kamu mendapatkan ${rupiah(j.data.amount)}. Saldo sudah bertambah.`, "success");
+    } catch (e) {
+        window.showToast("Spin Gagal", e.message, "error");
+    } finally {
+        spinBusy = false; updateSpinButton();
+    }
+}
+document.getElementById("btn-spin").addEventListener("click", doSpin);
 window.toggleInfoModal = () => {
     const modal = document.getElementById("info-modal-box");
     const wasClosed = modal.style.display !== "flex";
@@ -2360,6 +2529,7 @@ window.switchPage = (pageId, menuId) => {
     if(menuId) document.getElementById(menuId).classList.add('active-menu');
     document.getElementById("sidebar-menu").classList.remove("active");
     if(pageId === 'shop-page') loadShopCatalog();
+    if(pageId === 'spin-page') openSpinPage();
     if(pageId === 'chat-page') {
         setTimeout(() => { document.getElementById("chat-messages-box").scrollTop = 9999; }, 100);
     }
